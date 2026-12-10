@@ -41,6 +41,30 @@ DATA = {
 }
 
 
+# Free-text descriptions, so search has more than titles to work with
+DESCRIPTIONS = {
+    "MP 6: Malloc": "Implement malloc, free and realloc in C. Submit through the course autograder.",
+    "Quiz 9": "Covers graph algorithms: shortest paths and minimum spanning trees.",
+    "Homework 10": "Probability problems on random variables, expectation and variance.",
+    "Lab 12: Networking": "Write a TCP client and server using sockets.",
+    "Midterm 2": "Covers dynamic programming and graph algorithms. Bring your i-card.",
+    "Project milestone 3": "Database project: submit the ER diagram and SQL schema.",
+    "Final exam": "Cumulative final covering memory, threads, scheduling and networking.",
+    "Homework 11": "Written homework on NP-hardness reductions.",
+    "Written problem set 9": "Hypothesis testing and confidence intervals.",
+    "MP 6 code review": "Upload a PDF explaining your malloc design choices.",
+    "Homework 12": "Last homework of the semester: Turing machines and undecidability.",
+    "Project report": "Final report for the database project with query performance results.",
+    "CS 341 office hours": "Get help with the malloc MP and the networking lab.",
+    "Study group: CS 374": "Group review of dynamic programming before the midterm.",
+    "Career fair prep": "Resume review and interview practice for internship applications.",
+    "Advising appointment": "Plan spring registration and graduation requirements.",
+    "CS 374 review session": "TA-led review for Midterm 2: graph algorithms and dynamic programming.",
+    "ACM general meeting": "Club meeting with a talk on systems programming careers.",
+    "CS 411 team sync": "Weekly meeting with the database project team.",
+}
+
+
 def _at(days: int, hour: int, minute: int) -> datetime:
     today = datetime.now().astimezone().replace(hour=0, minute=0, second=0, microsecond=0)
     return today + timedelta(days=days, hours=hour, minutes=minute)
@@ -59,6 +83,7 @@ def sample_events(source: Source) -> list[Event]:
                 title=title,
                 course="" if is_event else where,
                 location=where if is_event else "",
+                description=DESCRIPTIONS.get(title, ""),
                 kind=kind,
                 start=start,
                 end=start + timedelta(minutes=row[6]) if is_event else None,
@@ -87,6 +112,8 @@ def _ics(source: Source) -> str:
         lines.append(f"SUMMARY:{summary}")
         if e.location:
             lines.append(f"LOCATION:{e.location}")
+        if e.description:
+            lines.append("DESCRIPTION:" + e.description.replace(",", "\\,"))
         lines.append("END:VEVENT")
     lines.append("END:VCALENDAR")
     return "\r\n".join(lines) + "\r\n"

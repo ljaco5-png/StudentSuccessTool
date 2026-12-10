@@ -1,0 +1,165 @@
+{
+  "_note": "Relevance judgments over the sample data (app/sample.py). 2 = highly relevant, 1 = partially relevant. Unlisted items are not relevant.",
+  "queries": [
+    {
+      "query": "malloc",
+      "relevant": {
+        "canvas-sample-0": 2,
+        "gradescope-sample-2": 2,
+        "outlook-sample-0": 1
+      }
+    },
+    {
+      "query": "374 exam",
+      "relevant": {
+        "canvas-sample-4": 2,
+        "outlook-sample-4": 1,
+        "outlook-sample-1": 1,
+        "canvas-sample-1": 1
+      }
+    },
+    {
+      "query": "networking lab",
+      "relevant": {
+        "canvas-sample-3": 2,
+        "outlook-sample-0": 1,
+        "canvas-sample-6": 1
+      }
+    },
+    {
+      "query": "database project",
+      "relevant": {
+        "canvas-sample-5": 2,
+        "gradescope-sample-4": 2,
+        "outlook-sample-6": 1
+      }
+    },
+    {
+      "query": "office hours",
+      "relevant": {
+        "outlook-sample-0": 2
+      }
+    },
+    {
+      "query": "hw",
+      "relevant": {
+        "canvas-sample-2": 2,
+        "gradescope-sample-0": 2,
+        "gradescope-sample-3": 2
+      }
+    },
+    {
+      "query": "dynamic programming",
+      "relevant": {
+        "canvas-sample-4": 2,
+        "outlook-sample-1": 2,
+        "outlook-sample-4": 2
+      }
+    },
+    {
+      "query": "graph algorithms",
+      "relevant": {
+        "canvas-sample-1": 2,
+        "canvas-sample-4": 2,
+        "outlook-sample-4": 2
+      }
+    },
+    {
+      "query": "internship resume",
+      "relevant": {
+        "outlook-sample-2": 2
+      }
+    },
+    {
+      "query": "midterm review",
+      "relevant": {
+        "outlook-sample-4": 2,
+        "outlook-sample-1": 2,
+        "canvas-sample-4": 1
+      }
+    },
+    {
+      "query": "cs 341 final",
+      "relevant": {
+        "canvas-sample-6": 2
+      }
+    },
+    {
+      "query": "probability homework",
+      "relevant": {
+        "canvas-sample-2": 2,
+        "gradescope-sample-1": 1
+      }
+    },
+    {
+      "query": "spring registration",
+      "relevant": {
+        "outlook-sample-3": 2
+      }
+    },
+    {
+      "query": "tcp sockets",
+      "relevant": {
+        "canvas-sample-3": 2
+      }
+    },
+    {
+      "query": "turing machines",
+      "relevant": {
+        "gradescope-sample-3": 2
+      }
+    },
+    {
+      "query": "hypothesis testing",
+      "relevant": {
+        "gradescope-sample-1": 2
+      }
+    },
+    {
+      "query": "411 meeting",
+      "relevant": {
+        "outlook-sample-6": 2,
+        "canvas-sample-5": 1
+      }
+    },
+    {
+      "query": "exams",
+      "relevant": {
+        "canvas-sample-4": 2,
+        "canvas-sample-6": 2,
+        "canvas-sample-1": 1
+      }
+    },
+    {
+      "query": "np reductions",
+      "relevant": {
+        "gradescope-sample-0": 2
+      }
+    },
+    {
+      "query": "siebel",
+      "relevant": {
+        "outlook-sample-0": 2,
+        "outlook-sample-3": 2,
+        "outlook-sample-5": 2
+      }
+    },
+    {
+      "query": "help with malloc",
+      "relevant": {
+        "outlook-sample-0": 2,
+        "canvas-sample-0": 1,
+        "gradescope-sample-2": 1
+      }
+    },
+    {
+      "query": "what is due for 374",
+      "relevant": {
+        "canvas-sample-1": 2,
+        "gradescope-sample-0": 2,
+        "gradescope-sample-3": 2,
+        "canvas-sample-4": 1
+      }
+    }
+  ]
+}

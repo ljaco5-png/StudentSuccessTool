@@ -8,12 +8,18 @@ export interface Event {
   title: string;
   course: string;
   location: string;
+  description: string;
   kind: Kind;
   start: string; // ISO datetime
   end: string | null;
   all_day: boolean;
   url: string;
   done: boolean;
+}
+
+export interface SearchHit {
+  event: Event;
+  score: number;
 }
 
 export const SOURCES: Record<Source, { name: string; color: string }> = {

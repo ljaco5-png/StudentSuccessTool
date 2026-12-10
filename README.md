@@ -5,6 +5,9 @@ One dashboard for student deadlines and events from **Canvas**, **Gradescope** a
 ```
 frontend/   React + TypeScript (Vite) — connect tiles, 14-day strip, agenda list
 backend/    Python + FastAPI + SQLite — one connector per platform
+  app/search.py                 Text retrieval: inverted index, BM25, TF-IDF/VSM, baselines
+  app/metrics.py                P@k, recall, MAP, MRR, nDCG
+  eval/                         Search evaluation: queries + relevance judgments, results
   app/sample.py                 Demo data (dates relative to today)
   sample_data/                  Sample .ics files for testing uploads
   tests/                        pytest suite
@@ -23,7 +26,7 @@ backend/    Python + FastAPI + SQLite — one connector per platform
    or `outlook_sample.ics` in the Canvas or Outlook window.
    Sample dates are relative to today; to refresh the files, run `python -m app.sample` from `backend/`.
 
-Things to try: mark items done, toggle platforms on/off, search, click a day in the 14-day strip,
+Things to try: search (e.g. `networking lab`, `hw`, `dynamic programming`), mark items done, toggle platforms on/off, search, click a day in the 14-day strip,
 re-sync a platform (done checkmarks are kept), and disconnect a platform.
 
 ## Run it locally
@@ -46,15 +49,50 @@ npm run dev
 ```
 Open http://localhost:5173. The dev server forwards `/api` to the backend.
 
+## Text retrieval (search)
+
+The search box ranks results by relevance instead of just filtering them.
+
+**How it works** (`backend/app/search.py`):
+- **Text processing:** lowercasing, tokenizing (`cs374` becomes `cs` + `374`), stopword removal and light stemming (`exams` becomes `exam`).
+- **Fields:** each item is indexed by title, course, location, description, platform and type (assignment, exam or event). Title and course words count 3 times, a simple form of BM25F field weighting.
+- **Query expansion:** abbreviations students type are expanded (`hw` to `homework`, `oh` to `office hours`). Related words get half weight (`exam` also matches `midterm` and `final` at 0.5).
+- **Inverted index:** each term maps to the items it appears in and how often.
+- **Ranking:** Okapi BM25 (k1 = 1.2, b = 0.75), served at `GET /api/search?q=...`.
+
+**Evaluation** (`backend/eval/`): 22 test queries with graded relevance judgments over the 19 sample items,
+comparing four retrieval models. Run it from `backend/` with `python -m eval.evaluate`.
+
+| System | P@3 | R@5 | MAP | MRR | nDCG@5 | No results |
+|---|---|---|---|---|---|---|
+| Substring filter (original) | 0.076 | 0.106 | 0.106 | 0.136 | 0.116 | 19 |
+| Boolean AND | 0.485 | 0.746 | 0.745 | 0.864 | 0.800 | 3 |
+| TF-IDF + cosine (VSM) | 0.682 | 0.951 | 0.937 | 0.977 | 0.964 | 0 |
+| BM25 (used by the app) | 0.682 | 0.951 | 0.937 | 0.977 | 0.966 | 0 |
+
+Full per-query results are in [`backend/eval/results.md`](backend/eval/results.md).
+
+**Takeaways:**
+- The original substring filter returned nothing for 19 of 22 queries, because it needs the exact phrase.
+- Boolean AND finds more, but it can't rank results and fails when one term is missing.
+- TF-IDF and BM25 both rank well. BM25 is slightly ahead on nDCG and adds document-length normalization.
+- Weakest query: "374 exam" ranks the CS 341 final above the CS 374 midterm. The query-expansion term "final" helps the wrong item.
+
+**Limitations:** the collection is small (19 items), and the relevance judgments were written by the project author,
+so the absolute scores are optimistic. The comparison between models is the meaningful part.
+A fair next step is to collect queries and judgments from other students.
+
 ## Running the tests
 
 ```bash
 cd backend
 pytest -v
 ```
-26 tests cover:
+45 tests cover:
 - **Connectors** (`tests/test_connectors.py`): Canvas course-code and exam detection, all-day events,
   Outlook locations/durations, Gradescope mapping with the login mocked (no real account needed)
+- **Search** (`tests/test_search.py`): tokenizing, stemming, query expansion, the inverted index, BM25 ranking and
+  length normalization, the baselines, every evaluation measure, and that BM25 beats the original filter
 - **API** (`tests/test_api.py`): importing, merging and sorting sources, invalid files, mark-done that survives
   re-sync, disconnecting, sample data, and error codes for missing credentials
 
@@ -73,6 +111,7 @@ GitHub Actions (`.github/workflows/tests.yml`) runs the backend tests and a type
 | Method | Path | Purpose |
 |---|---|---|
 | GET | `/api/events` | All imported items, sorted by date |
+| GET | `/api/search?q=...&k=20` | Ranked search (BM25), returns items with scores |
 | POST | `/api/import/{canvas\|outlook}/url` | Import from a feed URL (`{"url": ...}`, or blank to use `.env`) |
 | POST | `/api/import/{canvas\|outlook}/file` | Import an uploaded `.ics` file |
 | POST | `/api/import/gradescope` | Sign in and import assignments |

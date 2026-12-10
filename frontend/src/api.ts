@@ -1,4 +1,4 @@
-import type { Event, Source } from "./types";
+import type { Event, SearchHit, Source } from "./types";
 
 async function req<T>(path: string, init?: RequestInit): Promise<T> {
   const res = await fetch(`/api${path}`, init);
@@ -15,6 +15,9 @@ const json = (data: unknown): RequestInit => ({
 
 export const api = {
   events: () => req<Event[]>("/events"),
+
+  // Ranked (BM25) search on the backend
+  search: (q: string, k = 50) => req<SearchHit[]>(`/search?q=${encodeURIComponent(q)}&k=${k}`),
 
   importUrl: (src: "canvas" | "outlook", url?: string) =>
     req<{ imported: number }>(`/import/${src}/url`, json({ url: url || null })),

@@ -3,37 +3,44 @@ VERSION:2.0
 PRODID:-//SAST sample canvas//EN
 BEGIN:VEVENT
 UID:event-assignment-sample-0
-DTSTART:20261209T055900Z
+DTSTART:20261210T055900Z
 SUMMARY:MP 6: Malloc [CS 341 Sample]
+DESCRIPTION:Implement malloc\, free and realloc in C. Submit through the course autograder.
 END:VEVENT
 BEGIN:VEVENT
 UID:event-assignment-sample-1
-DTSTART:20261210T055900Z
+DTSTART:20261211T055900Z
 SUMMARY:Quiz 9 [CS 374 Sample]
+DESCRIPTION:Covers graph algorithms: shortest paths and minimum spanning trees.
 END:VEVENT
 BEGIN:VEVENT
 UID:event-assignment-sample-2
-DTSTART:20261212T040000Z
+DTSTART:20261213T040000Z
 SUMMARY:Homework 10 [CS 361 Sample]
+DESCRIPTION:Probability problems on random variables\, expectation and variance.
 END:VEVENT
 BEGIN:VEVENT
 UID:event-assignment-sample-3
-DTSTART:20261214T055900Z
+DTSTART:20261215T055900Z
 SUMMARY:Lab 12: Networking [CS 341 Sample]
+DESCRIPTION:Write a TCP client and server using sockets.
 END:VEVENT
 BEGIN:VEVENT
 UID:event-calendar-event-sample-4
-DTSTART:20261216T010000Z
+DTSTART:20261217T010000Z
 SUMMARY:Midterm 2 [CS 374 Sample]
+DESCRIPTION:Covers dynamic programming and graph algorithms. Bring your i-card.
 END:VEVENT
 BEGIN:VEVENT
 UID:event-assignment-sample-5
-DTSTART:20261219T055900Z
+DTSTART:20261220T055900Z
 SUMMARY:Project milestone 3 [CS 411 Sample]
+DESCRIPTION:Database project: submit the ER diagram and SQL schema.
 END:VEVENT
 BEGIN:VEVENT
 UID:event-calendar-event-sample-6
-DTSTART:20261222T140000Z
+DTSTART:20261223T140000Z
 SUMMARY:Final exam [CS 341 Sample]
+DESCRIPTION:Cumulative final covering memory\, threads\, scheduling and networking.
 END:VEVENT
 END:VCALENDAR

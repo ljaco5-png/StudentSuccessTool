@@ -15,6 +15,7 @@ def to_events(raw: bytes) -> list[Event]:
             source="outlook",
             title=item["summary"] or "(no title)",
             location=item["location"],
+                description=item["description"][:2000],
             kind="event",
             start=item["start"],
             end=item["end"],

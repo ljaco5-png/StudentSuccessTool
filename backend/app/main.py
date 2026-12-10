@@ -10,7 +10,8 @@ from fastapi.middleware.cors import CORSMiddleware  # noqa: E402
 
 from . import db  # noqa: E402
 from .connectors import canvas, gradescope, outlook  # noqa: E402
-from .models import DonePatch, Event, FeedRequest, GradescopeRequest  # noqa: E402
+from .models import DonePatch, Event, FeedRequest, GradescopeRequest, SearchHit  # noqa: E402
+from .search import search  # noqa: E402
 from .sample import sample_events  # noqa: E402
 
 SOURCES = ("canvas", "gradescope", "outlook")
@@ -30,6 +31,12 @@ ICS = {"canvas": (canvas, "CANVAS_ICS_URL"), "outlook": (outlook, "OUTLOOK_ICS_U
 @app.get("/api/events", response_model=list[Event])
 def list_events():
     return db.all_events()
+
+
+@app.get("/api/search", response_model=list[SearchHit])
+def search_events(q: str, k: int = 20):
+    """Ranked search (Okapi BM25) over title, course, location and description."""
+    return [SearchHit(event=h.event, score=h.score) for h in search(db.all_events(), q, k)]
 
 
 @app.post("/api/import/{source}/url")

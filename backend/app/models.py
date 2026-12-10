@@ -14,6 +14,7 @@ class Event(BaseModel):
     title: str
     course: str = ""
     location: str = ""
+    description: str = ""   # free text, used by search
     kind: Kind = "event"
     start: datetime         # due time for deadlines
     end: datetime | None = None
@@ -33,3 +34,8 @@ class GradescopeRequest(BaseModel):
 
 class DonePatch(BaseModel):
     done: bool
+
+
+class SearchHit(BaseModel):
+    event: Event
+    score: float

@@ -36,6 +36,7 @@ def to_events(raw: bytes) -> list[Event]:
                 title=title,
                 course=course,
                 location=item["location"],
+                description=item["description"][:2000],
                 kind=kind,
                 start=item["start"],
                 end=item["end"],

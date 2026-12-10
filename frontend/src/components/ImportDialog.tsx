@@ -89,6 +89,9 @@ export default function ImportDialog({ source, connected, onClose, onDone }: Pro
               Disconnect
             </button>
           )}
+          <button className="btn ghost" disabled={busy} onClick={() => run(() => api.loadSample(source))}>
+            Use sample data
+          </button>
           <button className="btn ghost" onClick={onClose}>
             Cancel
           </button>

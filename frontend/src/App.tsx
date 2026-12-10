@@ -101,7 +101,15 @@ export default function App() {
             </button>
           )}
         </div>
-        <Agenda events={visible} onToggle={toggleDone} />
+        <Agenda
+          events={visible}
+          onToggle={toggleDone}
+          onLoadDemo={
+            events.length === 0
+              ? () => api.loadSample("all").then(refresh).catch((e) => setError(e.message))
+              : undefined
+          }
+        />
       </main>
 
       {importing && (

@@ -11,6 +11,9 @@ from fastapi.middleware.cors import CORSMiddleware  # noqa: E402
 from . import db  # noqa: E402
 from .connectors import canvas, gradescope, outlook  # noqa: E402
 from .models import DonePatch, Event, FeedRequest, GradescopeRequest  # noqa: E402
+from .sample import sample_events  # noqa: E402
+
+SOURCES = ("canvas", "gradescope", "outlook")
 
 app = FastAPI(title="Student Aggregate Success Tool")
 app.add_middleware(
@@ -70,6 +73,15 @@ def import_gradescope(body: GradescopeRequest):
     return {"imported": db.replace_source("gradescope", events)}
 
 
+@app.post("/api/sample/{source}")
+def load_sample(source: str):
+    """Demo data for one platform (or 'all'), so the app can be tried without accounts."""
+    sources = list(SOURCES) if source == "all" else [source]
+    if any(s not in SOURCES for s in sources):
+        raise HTTPException(404, "Unknown source")
+    return {"imported": sum(db.replace_source(s, sample_events(s)) for s in sources)}
+
+
 @app.patch("/api/events/{event_id}")
 def mark_done(event_id: str, body: DonePatch):
     if not db.set_done(event_id, body.done):
@@ -79,5 +91,7 @@ def mark_done(event_id: str, body: DonePatch):
 
 @app.delete("/api/source/{source}")
 def disconnect(source: str):
+    if source not in SOURCES:
+        raise HTTPException(404, "Unknown source")
     db.clear_source(source)
     return {"ok": True}

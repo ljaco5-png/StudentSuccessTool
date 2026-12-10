@@ -4,10 +4,11 @@ import { dayLabel, startOfDay } from "../dates";
 interface Props {
   events: Event[];
   onToggle: (e: Event) => void;
+  onLoadDemo?: () => void; // shown only when nothing has been imported yet
 }
 
 /** Day-by-day list, with anything past due and not done grouped under "Overdue". */
-export default function Agenda({ events, onToggle }: Props) {
+export default function Agenda({ events, onToggle, onLoadDemo }: Props) {
   const today = startOfDay(new Date());
   const groups = new Map<string, Event[]>();
   for (const e of events) {
@@ -17,7 +18,17 @@ export default function Agenda({ events, onToggle }: Props) {
     groups.get(key)!.push(e);
   }
 
-  if (!events.length) return <p className="empty">Nothing to show. Import a platform above to get started.</p>;
+  if (!events.length)
+    return (
+      <div className="empty">
+        <p>Nothing to show. Import a platform above to get started.</p>
+        {onLoadDemo && (
+          <button className="btn" onClick={onLoadDemo}>
+            Load sample data for all 3 platforms
+          </button>
+        )}
+      </div>
+    );
 
   return (
     <div className="agenda">

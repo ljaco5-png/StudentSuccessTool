@@ -35,5 +35,7 @@ export const api = {
       body: JSON.stringify({ done }),
     }),
 
+  loadSample: (src: Source | "all") => req<{ imported: number }>(`/sample/${src}`, { method: "POST" }),
+
   disconnect: (src: Source) => req(`/source/${src}`, { method: "DELETE" }),
 };
